@@ -14,6 +14,8 @@ export default function DiscoverScreen() {
   const [offset, setOffset] = useState(0);
   const pan = useRef(new Animated.ValueXY()).current;
   const rotation = pan.x.interpolate({ inputRange: [-220, 0, 220], outputRange: ["-14deg", "0deg", "14deg"] });
+  const likeOpacity = pan.x.interpolate({ inputRange: [0, 80, 180], outputRange: [0, 0.35, 1], extrapolate: "clamp" });
+  const passOpacity = pan.x.interpolate({ inputRange: [-180, -80, 0], outputRange: [1, 0.35, 0], extrapolate: "clamp" });
   const current = profiles[index];
 
   const load = useCallback(async () => {
@@ -31,7 +33,7 @@ export default function DiscoverScreen() {
       const result = await saveSwipe(current.id, action);
       if (result.matched) Alert.alert("It's a match! 💗", `You and ${current.name} liked each other.`);
       setIndex((v) => v + 1); setOffset(0); pan.setValue({ x: 0, y: 0 });
-    } catch (e) { Alert.alert("Couldn't save your swipe", e instanceof Error ? e.message : "Please try again."); }
+    } catch (e) { pan.setValue({ x: 0, y: 0 }); Alert.alert("Couldn't save your swipe", e instanceof Error ? e.message : "Please try again."); }
     finally { setBusy(false); }
   }, [current, busy, pan]);
 
@@ -61,8 +63,8 @@ export default function DiscoverScreen() {
           <Text style={styles.bio}>{current.bio}</Text>
           <View style={styles.tags}>{current.interests?.slice(0,4).map((tag)=><View key={tag} style={styles.tag}><Text style={styles.tagText}>{tag}</Text></View>)}</View>
         </View>
-        <View style={styles.likeStamp}><Text style={styles.stampText}>LIKE</Text></View>
-        <View style={styles.passStamp}><Text style={styles.stampText}>NOPE</Text></View>
+        <Animated.View style={[styles.likeStamp,{opacity:likeOpacity}]}><Text style={styles.stampText}>LIKE</Text></Animated.View>
+        <Animated.View style={[styles.passStamp,{opacity:passOpacity}]}><Text style={styles.stampText}>NOPE</Text></Animated.View>
       </Animated.View>
       <View style={styles.actions}>
         <Pressable disabled={busy} onPress={()=>act("pass")} style={[styles.action,{borderColor:"#786A83"}]}><Ionicons name="close" size={31} color="#C6B7D0"/></Pressable>
@@ -74,6 +76,6 @@ export default function DiscoverScreen() {
 }
 const styles=StyleSheet.create({
  header:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginBottom:12},eyebrow:{fontSize:9,letterSpacing:1.7,color:"#A99EAF",fontWeight:"800"},heading:{fontSize:29,color:"#FFF7FA",fontWeight:"900",letterSpacing:-1,marginTop:5},count:{backgroundColor:"#302638",paddingHorizontal:13,paddingVertical:8,borderRadius:20},countText:{color:"#E8DDEB",fontWeight:"800",fontSize:11},hint:{textAlign:"center",color:"#93869B",fontSize:11,marginBottom:12},
- card:{height:490,borderRadius:27,overflow:"hidden",backgroundColor:"#2B2331",borderWidth:1,borderColor:"#4A3C50"},photo:{width:"100%",height:"100%",position:"absolute"},scrim:{...StyleSheet.absoluteFillObject,backgroundColor:"rgba(0,0,0,.22)",borderRadius:27},profileInfo:{position:"absolute",left:20,right:20,bottom:22},nameLine:{flexDirection:"row",alignItems:"center",gap:8},name:{fontSize:30,fontWeight:"900",color:"#fff",letterSpacing:-.6},location:{flexDirection:"row",alignItems:"center",gap:4,marginTop:5},locationText:{fontSize:12,color:"#F5EAF0"},bio:{fontSize:13,lineHeight:19,color:"#fff",marginTop:12},tags:{flexDirection:"row",flexWrap:"wrap",gap:7,marginTop:12},tag:{backgroundColor:"rgba(30,22,35,.76)",paddingHorizontal:11,paddingVertical:7,borderRadius:16},tagText:{fontSize:10,color:"#fff",fontWeight:"700"},likeStamp:{position:"absolute",top:28,left:22,borderWidth:3,borderColor:"#7DE0B6",padding:7,transform:[{rotate:"-14deg"}],opacity:.0},passStamp:{position:"absolute",top:28,right:22,borderWidth:3,borderColor:"#FF789E",padding:7,transform:[{rotate:"14deg"}],opacity:.0},stampText:{fontSize:18,color:"#fff",fontWeight:"900",letterSpacing:2},
+ card:{height:490,borderRadius:27,overflow:"hidden",backgroundColor:"#2B2331",borderWidth:1,borderColor:"#4A3C50"},photo:{width:"100%",height:"100%",position:"absolute"},scrim:{...StyleSheet.absoluteFillObject,backgroundColor:"rgba(0,0,0,.22)",borderRadius:27},profileInfo:{position:"absolute",left:20,right:20,bottom:22},nameLine:{flexDirection:"row",alignItems:"center",gap:8},name:{fontSize:30,fontWeight:"900",color:"#fff",letterSpacing:-.6},location:{flexDirection:"row",alignItems:"center",gap:4,marginTop:5},locationText:{fontSize:12,color:"#F5EAF0"},bio:{fontSize:13,lineHeight:19,color:"#fff",marginTop:12},tags:{flexDirection:"row",flexWrap:"wrap",gap:7,marginTop:12},tag:{backgroundColor:"rgba(30,22,35,.76)",paddingHorizontal:11,paddingVertical:7,borderRadius:16},tagText:{fontSize:10,color:"#fff",fontWeight:"700"},likeStamp:{position:"absolute",top:28,left:22,borderWidth:3,borderColor:"#7DE0B6",padding:7,transform:[{rotate:"-14deg"}]},passStamp:{position:"absolute",top:28,right:22,borderWidth:3,borderColor:"#FF789E",padding:7,transform:[{rotate:"14deg"}],opacity:.0},stampText:{fontSize:18,color:"#fff",fontWeight:"900",letterSpacing:2},
  actions:{flexDirection:"row",justifyContent:"center",gap:25,marginTop:19},action:{width:62,height:62,borderRadius:31,borderWidth:1.5,backgroundColor:"#292230",alignItems:"center",justifyContent:"center"},like:{backgroundColor:pink,borderColor:pink},center:{flex:1,minHeight:440,alignItems:"center",justifyContent:"center",gap:14,paddingHorizontal:20},emptyTitle:{fontSize:23,fontWeight:"900",color:"#FFF7FA",textAlign:"center"},muted:{fontSize:13,lineHeight:20,color:"#A99EAF",textAlign:"center"},retry:{marginTop:8,backgroundColor:pink,paddingHorizontal:22,paddingVertical:13,borderRadius:15},retryText:{color:"#fff",fontWeight:"800"}
 });

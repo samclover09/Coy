@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id
+  name      String
+  age       Int
+  photo     String
+  swipes    Swipe[]
+  matches   Match[]
+  createdAt DateTime @default(now())
+}
+
+model Profile {
+  id        String         @id @default(cuid())
+  name      String
+  age       Int
+  photo     String
+  bio       String
+  location  String
+  interests String
+  incoming  IncomingLike[]
+  swipes    Swipe[]
+  matches   Match[]
+  createdAt DateTime       @default(now())
+}
+
+model Swipe {
+  id          String   @id @default(cuid())
+  fromUserId  String
+  toProfileId String
+  action      String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [fromUserId], references: [id], onDelete: Cascade)
+  profile     Profile  @relation(fields: [toProfileId], references: [id], onDelete: Cascade)
+  @@unique([fromUserId, toProfileId])
+}
+
+model IncomingLike {
+  id        String   @id @default(cuid())
+  profileId String   @unique
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  userId    String
+  profileId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  @@unique([userId, profileId])
+}

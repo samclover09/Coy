@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         working-directory: mobile
         run: npm install
+      - name: Align Expo SDK dependencies
+        working-directory: mobile
+        run: npx expo install --fix
       - name: Build Android APK
         working-directory: mobile
         env:
@@ -45,6 +48,9 @@ jobs:
       - name: Install dependencies
         working-directory: mobile
         run: npm install
+      - name: Align Expo SDK dependencies
+        working-directory: mobile
+        run: npx expo install --fix
       - name: Build iOS app
         working-directory: mobile
         env:

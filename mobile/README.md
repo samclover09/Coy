@@ -26,3 +26,23 @@ For Android emulator testing, use `npm run android`. For iOS simulator testing, 
 Install EAS CLI, sign in to Expo, then run `eas build:configure`. Create Android and iOS builds with `eas build --platform android` and `eas build --platform ios`.
 
 The app currently uses the same demo-user API identity as the website, matching the existing MVP behavior. Add real authentication and per-user API sessions before opening this to public users.
+
+
+## EAS cloud builds
+
+The profiles in `eas.json` are configured as follows:
+
+- `preview`: Android APK for direct installation/testing.
+- `production`: Android App Bundle for Google Play; iOS production build for App Store/TestFlight.
+- `development`: internal Android APK with a development client.
+
+Before building:
+
+1. Create/sign in to an Expo account at https://expo.dev/.
+2. Install the EAS CLI: `npm install -g eas-cli`.
+3. From `mobile/`, run `eas login`.
+4. Run `eas build:configure` and link this app to the Expo project created under your account. This writes the Expo project ID into `app.json`; commit that generated value.
+5. Android: run `eas build --platform android --profile preview` to create an installable APK.
+6. iOS: run `eas build --platform ios --profile production`. Apple Developer account/signing setup is required for TestFlight/App Store distribution.
+
+Builds are not started automatically by this repository because Expo account authentication and project ownership must be provided by the app owner. Never commit Expo tokens, Apple certificates, or signing credentials.

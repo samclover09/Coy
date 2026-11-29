@@ -34,6 +34,11 @@ jobs:
       - name: Generate deterministic npm lockfile
         working-directory: mobile
         run: npm install --package-lock-only --ignore-scripts
+      - name: Diagnose Expo Android autolinking metadata
+        working-directory: mobile
+        run: |
+          npx expo-modules-autolinking resolve --platform android --json > autolinking.json
+          node -e 'const d=require("./autolinking.json"); const m=d.modules || d; console.log("Resolved Expo modules:", (m||[]).length); console.log("Module at index 4:", JSON.stringify((m||[])[4], null, 2));'
       - name: Build Android APK
         working-directory: mobile
         env:

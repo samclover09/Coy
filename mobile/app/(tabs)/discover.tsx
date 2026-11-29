@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Animated, Image, PanResponder, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Screen } from "../../components/Screen";
-import { getFeed, Profile, saveSwipe } from "../../lib/api";
+import { getFeed, saveSwipe, type Profile } from "../../lib/api";
 
 const pink = "#FF5C8A";
 export default function DiscoverScreen() {

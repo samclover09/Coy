@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Coy Discover",
-    "slug": "coy-discover",
+    "slug": "coy",
     "scheme": "coydiscover",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,12 +13,20 @@
     },
     "android": {
       "package": "com.coydiscover.app",
-      "adaptiveIcon": { "backgroundColor": "#17131D" }
+      "adaptiveIcon": {
+        "backgroundColor": "#17131D"
+      }
     },
-    "plugins": ["expo-router"],
-    "experiments": { "typedRoutes": true },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
     "extra": {
-      "eas": { "projectId": "5ba0668d-2fe3-4f7b-94e8-1d145e2ae80c" }
+      "eas": {
+        "projectId": "5ba0668d-2fe3-4f7b-94e8-1d145e2ae80c"
+      }
     }
   }
 }

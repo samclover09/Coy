@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, View }
 import { useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Screen } from "../../components/Screen";
-import { getMatches, Match } from "../../lib/api";
+import { getMatches, type Match } from "../../lib/api";
 
 const pink = "#FF5C8A";
 export default function MatchesScreen() {

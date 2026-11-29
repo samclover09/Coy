@@ -13,13 +13,12 @@
     },
     "android": {
       "package": "com.coydiscover.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#17131D"
-      }
+      "adaptiveIcon": { "backgroundColor": "#17131D" }
     },
     "plugins": ["expo-router"],
-    "experiments": {
-      "typedRoutes": true
+    "experiments": { "typedRoutes": true },
+    "extra": {
+      "eas": { "projectId": "5ba0668d-2fe3-4f7b-94e8-1d145e2ae80c" }
     }
   }
 }

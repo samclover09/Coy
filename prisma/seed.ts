@@ -35,8 +35,12 @@ const rows = [
 ['Mira',22,'Curious about people, places, and everything between.','Bengaluru',['Art','Travel','Food','Reading']]
 ] as const;
 async function main() {
-  await prisma.match.deleteMany(); await prisma.swipe.deleteMany(); await prisma.incomingLike.deleteMany(); await prisma.profile.deleteMany();
   await prisma.user.upsert({where:{id:'coy-demo-user'},update:{},create:{id:'coy-demo-user',name:'You',age:23,photo:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500'}});
+  // Seed only an empty database. Never erase existing swipes, matches, or profiles on redeploy.
+  if (await prisma.profile.count() > 0) {
+    console.log('Profiles already exist; skipping demo seed to preserve user activity.');
+    return;
+  }
   for (let i=0;i<rows.length;i++) { const p=rows[i]; const genderGroup=i<15?'women':'men'; const photoIndex=(i%15)+1; const photo=`https://randomuser.me/api/portraits/${genderGroup}/${photoIndex}.jpg`; const created=await prisma.profile.create({data:{name:p[0],age:p[1],bio:p[2],location:`${p[3]}, India`,interests:JSON.stringify(p[4]),photo}}); if(i<10) await prisma.incomingLike.create({data:{profileId:created.id}}); }
 }
 main().catch(e=>{console.error(e);process.exit(1)}).finally(()=>prisma.$disconnect());

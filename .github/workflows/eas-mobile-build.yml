@@ -31,6 +31,9 @@ jobs:
       - name: Align Expo SDK dependencies
         working-directory: mobile
         run: npx expo install --fix
+      - name: Generate deterministic npm lockfile
+        working-directory: mobile
+        run: npm install --package-lock-only --ignore-scripts
       - name: Build Android APK
         working-directory: mobile
         env:
@@ -51,6 +54,9 @@ jobs:
       - name: Align Expo SDK dependencies
         working-directory: mobile
         run: npx expo install --fix
+      - name: Generate deterministic npm lockfile
+        working-directory: mobile
+        run: npm install --package-lock-only --ignore-scripts
       - name: Build iOS app
         working-directory: mobile
         env:

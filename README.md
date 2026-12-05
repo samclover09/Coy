@@ -2,6 +2,9 @@
 
 A mobile-first dating discovery demo built with Next.js 15, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Prisma, and SQLite.
 
+## Live deployment
+- **Production website:** https://coy-discover-sam-clover.vercel.app
+
 ## Local setup
 ```bash
 npm install
